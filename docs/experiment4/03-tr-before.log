@@ -1,0 +1,118 @@
+Running main() from D:\workspace\cpp-training\tests\googletest\googletest\src\gtest_main.cc
+Note: Google Test filter = TurnRoundTest.*
+[==========] Running 8 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 8 tests from TurnRoundTest
+[ RUN      ] TurnRoundTest.NormalLeftForwardLeft
+TR 01: TR from E; left -> forward 1 -> left
+  actual=(0,0,S), expected=(0,1,W)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+[  FAILED  ] TurnRoundTest.NormalLeftForwardLeft (0 ms)
+[ RUN      ] TurnRoundTest.FastAddsForwardBeforeTurning
+TR 02: FTR from E; forward 1 -> left -> forward 1 -> left
+  actual=(1,0,S), expected=(1,1,W)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+[  FAILED  ] TurnRoundTest.FastAddsForwardBeforeTurning (0 ms)
+[ RUN      ] TurnRoundTest.ReverseIgnoresTurnRound
+TR 03: BTR from E; TR ignored while reversing
+  actual=(0,0,N), expected=(0,0,E)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+[  FAILED  ] TurnRoundTest.ReverseIgnoresTurnRound (0 ms)
+[ RUN      ] TurnRoundTest.FastReverseAlsoIgnoresTurnRound
+TR 04: BFTR from E; reverse takes priority over fast
+  actual=(-1,0,N), expected=(0,0,E)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+[  FAILED  ] TurnRoundTest.FastReverseAlsoIgnoresTurnRound (0 ms)
+[ RUN      ] TurnRoundTest.WorksInFourHeadings
+TR 05: TR from E/N/W/S; move to the left and face opposite
+  actual=(0,0,S), expected=(0,1,W)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+Google Test trace:
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:49: E
+  actual=(0,0,E), expected=(-1,0,S)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+Google Test trace:
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:49: N
+  actual=(0,0,N), expected=(0,-1,E)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+Google Test trace:
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:49: W
+  actual=(0,0,W), expected=(1,0,N)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+Google Test trace:
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:49: S
+[  FAILED  ] TurnRoundTest.WorksInFourHeadings (0 ms)
+[ RUN      ] TurnRoundTest.ParsesAdjacentTurnRoundCommands
+TR 06: TRTR from E; two turn rounds restore (0,0,E)
+  actual=(0,0,W), expected=(0,0,E)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+[  FAILED  ] TurnRoundTest.ParsesAdjacentTurnRoundCommands (0 ms)
+[ RUN      ] TurnRoundTest.PreservesOrderInMixedCommands
+TR 07: MTRM from E; expect (0,1,W)
+  actual=(1,-1,S), expected=(0,1,W)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+[  FAILED  ] TurnRoundTest.PreservesOrderInMixedCommands (0 ms)
+[ RUN      ] TurnRoundTest.UsesCurrentStateAcrossCalls
+TR 08: F | TR | BTR | BFM; states persist and can be cancelled
+  actual=(1,0,S), expected=(1,1,W)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+  actual=(1,1,E), expected=(1,1,W)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+  actual=(2,1,E), expected=(0,1,W)
+D:\workspace\cpp-training\tests\ExecutorTurnRoundTest.cpp:14: Failure
+Value of: actual == expected
+  Actual: false
+Expected: true
+[  FAILED  ] TurnRoundTest.UsesCurrentStateAcrossCalls (0 ms)
+[----------] 8 tests from TurnRoundTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 8 tests, listed below:
+[  FAILED  ] TurnRoundTest.NormalLeftForwardLeft
+[  FAILED  ] TurnRoundTest.FastAddsForwardBeforeTurning
+[  FAILED  ] TurnRoundTest.ReverseIgnoresTurnRound
+[  FAILED  ] TurnRoundTest.FastReverseAlsoIgnoresTurnRound
+[  FAILED  ] TurnRoundTest.WorksInFourHeadings
+[  FAILED  ] TurnRoundTest.ParsesAdjacentTurnRoundCommands
+[  FAILED  ] TurnRoundTest.PreservesOrderInMixedCommands
+[  FAILED  ] TurnRoundTest.UsesCurrentStateAcrossCalls
+
+ 8 FAILED TESTS
