@@ -1,6 +1,6 @@
 #pragma once
-#include "Command.hpp"
-#include "Singleton.hpp"
+#include "command/Command.hpp"
+#include "common/Singleton.hpp"
 #include <functional>
 #include <list>
 #include <string>
