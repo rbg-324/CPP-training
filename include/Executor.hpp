@@ -9,9 +9,12 @@ struct Pose {
     char heading;
 };
 
+enum class VehicleType { Normal, Bus, SportsCar };
+
 class Executor {
 public:
-    static Executor* NewExecutor(const Pose& initialPose = {0, 0, 'N'}) noexcept;
+    static Executor* NewExecutor(const Pose& initialPose = {0, 0, 'N'},
+                                 VehicleType vehicleType = VehicleType::Normal) noexcept;
     Executor() = default;
     virtual ~Executor() = default;
     Executor(const Executor&) = delete;

@@ -15,7 +15,8 @@ std::size_t HeadingIndex(char heading) noexcept
 }
 }  // namespace
 
-PoseHandler::PoseHandler(const Pose& initialPose) noexcept : pose(initialPose) {}
+PoseHandler::PoseHandler(const Pose& initialPose, VehicleType vehicleType) noexcept
+    : pose(initialPose), vehiclePolicy(PolicyFor(vehicleType)) {}
 
 void PoseHandler::Forward() noexcept
 {
@@ -49,5 +50,6 @@ void PoseHandler::Fast() noexcept { fast = !fast; }
 void PoseHandler::Reverse() noexcept { reverse = !reverse; }
 bool PoseHandler::IsFast() const noexcept { return fast; }
 bool PoseHandler::IsReverse() const noexcept { return reverse; }
+VehiclePolicy PoseHandler::GetVehiclePolicy() const noexcept { return vehiclePolicy; }
 Pose PoseHandler::Query() const noexcept { return pose; }
 }  // namespace adas

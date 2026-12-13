@@ -3,12 +3,13 @@
 #include <new>
 
 namespace adas {
-Executor* Executor::NewExecutor(const Pose& initialPose) noexcept
+Executor* Executor::NewExecutor(const Pose& initialPose, VehicleType vehicleType) noexcept
 {
-    return new (std::nothrow) ExecutorImpl(initialPose);
+    return new (std::nothrow) ExecutorImpl(initialPose, vehicleType);
 }
 
-ExecutorImpl::ExecutorImpl(const Pose& initialPose) noexcept : poseHandler(initialPose) {}
+ExecutorImpl::ExecutorImpl(const Pose& initialPose, VehicleType vehicleType) noexcept
+    : poseHandler(initialPose, vehicleType) {}
 
 void ExecutorImpl::Execute(const std::string& commands)
 {
