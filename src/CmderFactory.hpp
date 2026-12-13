@@ -17,12 +17,13 @@ public:
     CmderFactory& operator=(const CmderFactory&) = delete;
     CmderList GetCmders(const std::string& commands) const;
 private:
+    std::string ParseCommandString(const std::string& commands) const;
     CmderFactory() = default;
     ~CmderFactory() = default;
     const std::unordered_map<char, Cmder> cmderMap{
         {'M', MoveCommand{}}, {'L', TurnLeftCommand{}},
         {'R', TurnRightCommand{}}, {'F', FastCommand{}},
-        {'B', ReverseCommand{}},
+        {'B', ReverseCommand{}}, {'Z', TurnRoundCommand{}},
     };
 };
 }  // namespace adas

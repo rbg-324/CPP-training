@@ -44,4 +44,17 @@ class ReverseCommand final {
 public:
     ActionGroup operator()(const PoseHandler&) const { return {ActionType::BE_REVERSE_ACTION}; }
 };
+class TurnRoundCommand final {
+public:
+    ActionGroup operator()(const PoseHandler& p) const
+    {
+        if (p.IsReverse()) return {};
+        ActionGroup group;
+        if (p.IsFast()) group.PushAction(ActionType::FORWARD_1_STEP_ACTION);
+        group.PushAction(ActionType::TURNLEFT_ACTION);
+        group.PushAction(ActionType::FORWARD_1_STEP_ACTION);
+        group.PushAction(ActionType::TURNLEFT_ACTION);
+        return group;
+    }
+};
 }  // namespace adas
