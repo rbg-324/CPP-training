@@ -6,3 +6,5 @@ ADD_EXECUTABLE(training_main ${SOURCE})
 TARGET_LINK_LIBRARIES(training_main training gtest_main)
 
 ADD_TEST(NAME training_main COMMAND training_main)
+
+TARGET_INCLUDE_DIRECTORIES(training_main PRIVATE "${CMAKE_SOURCE_DIR}/src")
