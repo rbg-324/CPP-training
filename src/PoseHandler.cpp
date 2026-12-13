@@ -17,13 +17,21 @@ std::size_t HeadingIndex(char heading) noexcept
 
 PoseHandler::PoseHandler(const Pose& initialPose) noexcept : pose(initialPose) {}
 
-void PoseHandler::Move() noexcept
+void PoseHandler::Forward() noexcept
 {
     const auto index = HeadingIndex(pose.heading);
     if (index < steps.size()) {
-        const int sign = reverse ? -1 : 1;
-        pose.x += sign * steps[index].x;
-        pose.y += sign * steps[index].y;
+        pose.x += steps[index].x;
+        pose.y += steps[index].y;
+    }
+}
+
+void PoseHandler::Backward() noexcept
+{
+    const auto index = HeadingIndex(pose.heading);
+    if (index < steps.size()) {
+        pose.x -= steps[index].x;
+        pose.y -= steps[index].y;
     }
 }
 
@@ -35,10 +43,11 @@ void PoseHandler::Turn(std::size_t offset) noexcept
     }
 }
 
-void PoseHandler::TurnLeft() noexcept { Turn(reverse ? 1 : 3); }
-void PoseHandler::TurnRight() noexcept { Turn(reverse ? 3 : 1); }
+void PoseHandler::TurnLeft() noexcept { Turn(3); }
+void PoseHandler::TurnRight() noexcept { Turn(1); }
 void PoseHandler::Fast() noexcept { fast = !fast; }
 void PoseHandler::Reverse() noexcept { reverse = !reverse; }
 bool PoseHandler::IsFast() const noexcept { return fast; }
+bool PoseHandler::IsReverse() const noexcept { return reverse; }
 Pose PoseHandler::Query() const noexcept { return pose; }
 }  // namespace adas

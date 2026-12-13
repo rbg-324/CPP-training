@@ -1,50 +1,47 @@
 #pragma once
-#include "PoseHandler.hpp"
+#include "ActionGroup.hpp"
 
 namespace adas {
+inline ActionType Movement(const PoseHandler& p) noexcept
+{
+    return p.IsReverse() ? ActionType::BACKWARD_1_STEP_ACTION : ActionType::FORWARD_1_STEP_ACTION;
+}
 class MoveCommand final {
 public:
-    void operator()(PoseHandler& poseHandler) const noexcept
+    ActionGroup operator()(const PoseHandler& p) const
     {
-        if (poseHandler.IsFast()) {
-            poseHandler.Move();
-        }
-        poseHandler.Move();
+        ActionGroup group;
+        if (p.IsFast()) group.PushAction(Movement(p));
+        group.PushAction(Movement(p));
+        return group;
     }
 };
-
 class TurnLeftCommand final {
 public:
-    void operator()(PoseHandler& poseHandler) const noexcept
+    ActionGroup operator()(const PoseHandler& p) const
     {
-        if (poseHandler.IsFast()) {
-            poseHandler.Move();
-        }
-        poseHandler.TurnLeft();
+        ActionGroup group;
+        if (p.IsFast()) group.PushAction(Movement(p));
+        group.PushAction(p.IsReverse() ? ActionType::REVERSE_TURNLEFT_ACTION : ActionType::TURNLEFT_ACTION);
+        return group;
     }
 };
-
 class TurnRightCommand final {
 public:
-    void operator()(PoseHandler& poseHandler) const noexcept
+    ActionGroup operator()(const PoseHandler& p) const
     {
-        if (poseHandler.IsFast()) {
-            poseHandler.Move();
-        }
-        poseHandler.TurnRight();
+        ActionGroup group;
+        if (p.IsFast()) group.PushAction(Movement(p));
+        group.PushAction(p.IsReverse() ? ActionType::REVERSE_TURNRIGHT_ACTION : ActionType::TURNRIGHT_ACTION);
+        return group;
     }
 };
-
 class FastCommand final {
 public:
-    void operator()(PoseHandler& poseHandler) const noexcept
-    {
-        poseHandler.Fast();
-    }
+    ActionGroup operator()(const PoseHandler&) const { return {ActionType::BE_FAST_ACTION}; }
 };
-
 class ReverseCommand final {
 public:
-    void operator()(PoseHandler& poseHandler) const noexcept { poseHandler.Reverse(); }
+    ActionGroup operator()(const PoseHandler&) const { return {ActionType::BE_REVERSE_ACTION}; }
 };
 }  // namespace adas

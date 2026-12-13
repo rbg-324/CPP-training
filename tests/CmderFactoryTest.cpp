@@ -14,7 +14,7 @@ TEST(CmderFactoryTest, PreservesOrderAndSkipsUnknownCharacters)
     PoseHandler pose({0, 0, 'E'});
     const auto cmders = Singleton<CmderFactory>::Instance().GetCmders("M?LM");
     ASSERT_EQ(3u, cmders.size());
-    for (const auto& cmder : cmders) cmder(pose);
+    for (const auto& cmder : cmders) cmder(pose).DoOperate(pose);
     EXPECT_EQ(1, pose.Query().x);
     EXPECT_EQ(1, pose.Query().y);
     EXPECT_EQ('N', pose.Query().heading);
